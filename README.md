@@ -20,6 +20,8 @@ Hace 12 votos a la vez, dobles votos, fotos y borrados, y deja todo vacío. Toda
 - `votos/<id>.json` una papeleta por persona; no se puede sobrescribir
 - `fotos/` fotos achicadas · `historial/` copia antes de cada cambio del admin · `borrados/` votos borrados
 
+Cada persona puede poner su foto desde su papeleta. Queda amarrada al teléfono que la subió (máx. 10 cambios); si el admin corrige una, queda fija. Se apaga con el interruptor del admin.
+
 Para recuperar un voto borrado, copia su archivo de `borrados/` a `votos/<id>.json`.
 
 ## Editar

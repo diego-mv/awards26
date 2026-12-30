@@ -21,7 +21,16 @@ d=await call('load',{token:T});ok('load no filtra',!/picks|hash|secret|llave/.te
 d=await call('save',{token:T,cfg:{...d,open:false}});ok('cerrada',(await call('vote',{voter:ids[1],key:'llave-nuevaa',picks:pick(1)})).st===403);
 const bk=await call('backup',{token:T});ok('respaldo',Object.keys(bk.votos).length===12&&!JSON.stringify(bk).includes('hash'));
 const img=Buffer.concat([Buffer.from([0xff,0xd8,0xff]),Buffer.alloc(3000,7)]).toString('base64');d=await call('foto',{token:T,id:ids[2],img});const f=d.people.find(p=>p.id===ids[2]).foto,fr=await fetch(U+'/api/foto?f='+f);ok('foto',fr.status===200&&(await fr.arrayBuffer()).byteLength===3003,d);
+const mf=(id,key)=>call('mifoto',{id,key,img});
+ok('foto propia',(await mf(ids[3],'telefono-uno')).st===403&&(d=await call('save',{token:T,cfg:{...d,open:true}})).open&&(await mf(ids[3],'telefono-uno')).st===200,d);
+ok('otro telefono no la cambia',(await mf(ids[3],'telefono-dos')).st===409);
+ok('el mismo si',(await mf(ids[3],'telefono-uno')).st===200);
+ok('editar mientras suben fotos',(d=await call('save',{token:T,cfg:d})).st===200&&!!d.people.find(p=>p.id===ids[3]).foto&&!JSON.stringify(d).includes('telefono'),d);
+ok('dueño cambia foto inicial del admin',(await mf(ids[2],'telefono-tres')).st===200);
+await call('foto',{token:T,id:ids[3],img});ok('admin corrige y queda fija',(await mf(ids[3],'telefono-uno')).st===409);
+d=await call('save',{token:T,cfg:{...d,fotos:false}});ok('interruptor',(await mf(ids[4],'telefono-cinco')).st===403);
+d=await call('foto',{token:T,id:ids[2],img});
 ok('foto rara',(await fetch(U+'/api/foto?f=../estado.json')).status===404);
-d=await call('save',{token:T,cfg:{...d,people:d.people.map(p=>p.id===ids[2]?{...p,name:'Nuevo Nombre'}:p)}});r=await call('results',{token:T});ok('renombrar conserva votos y foto',r.cats[0].places[2].names.some(x=>x.name==='Nuevo Nombre'&&x.foto===f),r.cats[0]);
+d=await call('save',{token:T,cfg:{...d,people:d.people.map(p=>p.id===ids[2]?{...p,name:'Nuevo Nombre'}:p)}});r=await call('results',{token:T});ok('renombrar conserva votos y foto',r.cats[0].places[2].names.some(x=>x.name==='Nuevo Nombre'&&!!x.foto),r.cats[0]);
 await call('unvote',{token:T,id:'*'});r=await call('results',{token:T});ok('borrar todos',r.voters===0,r);
-d=await call('load',{token:T});d=await call('save',{token:T,cfg:{rev:d.rev,title:'Premios Fin de Año',open:true,people:[],cats:[]}});ok('queda vacío',d.people?.length===0&&d.cats.length===0,d);
+d=await call('load',{token:T});d=await call('save',{token:T,cfg:{rev:d.rev,title:'Premios Fin de Año',open:true,fotos:true,people:[],cats:[]}});ok('queda vacío',d.people?.length===0&&d.cats.length===0,d);

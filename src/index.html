@@ -93,7 +93,13 @@ main{max-width:1120px;margin:0 auto;padding:40px 24px 28px;min-height:100svh;dis
 .ballot header{margin-bottom:26px}
 .ballot h2{font-size:clamp(32px,5.6vw,64px);outline:0}
 .ballot header p{color:var(--gold);margin-bottom:8px}
-.ballot header .as{color:var(--ink);font-size:20px;margin-bottom:2px}.as b{color:var(--gold);font-weight:800;font-size:24px}
+.ballot header .as{color:var(--ink);font-size:18px;line-height:1.25;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.memed .med{width:54px;height:54px;border-radius:50%;background:#3f2f19;border:2px solid var(--gold)}.memed.big .med{width:120px;height:120px}
+.mf{display:block;position:relative;width:fit-content;cursor:pointer;font-size:14px;color:var(--mut);text-decoration:underline;text-underline-offset:3px;padding:4px 0}.mf input{position:absolute;inset:-6px;opacity:0;cursor:pointer;font-size:0;width:calc(100% + 12px);height:calc(100% + 12px)}.mf:has(:focus-visible){outline:2px solid var(--hi)}
+.ballot header p.mfe,.mfe{font-size:14px;color:#ffb4a3;margin:0}.mfe:empty{display:none}.top .mf{margin:0 auto}
+.crop .cv{position:relative;width:min(280px,74vw);aspect-ratio:1;margin:16px auto 10px;overflow:hidden;border-radius:12px;background:#000;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.crop img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;pointer-events:none}
+.crop .cv i{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 200px rgba(0,0,0,.5),inset 0 0 0 2px var(--gold);pointer-events:none}
+.zm{display:flex;align-items:center;gap:12px;margin:0 auto 20px;max-width:280px;color:var(--mut)}.zm input{flex:1;accent-color:var(--gold);height:32px}.as b{color:var(--gold);font-weight:800;font-size:24px}
 .prog{display:flex;gap:6px;margin-bottom:34px}
 .prog i{flex:1;height:3px;border-radius:2px;background:var(--line)}.prog i.on{background:var(--gold)}
 .opt[aria-checked=true]{border-color:var(--hi);box-shadow:0 0 0 2px var(--hi),0 0 40px rgba(246,210,130,.28)}
@@ -279,10 +285,10 @@ function ballot(){
   const cs=active(),c=cs[step];scrollTo(0,0);
   const prog=`<div class="prog" aria-hidden="true">${cs.map((x,i)=>`<i class="${draft[x.id]?'on':''}"></i>`).join('')}</div>`;
   if(!c)return review(cs,prog);
-  app.innerHTML=`<div class="ballot">${prog}<section class="paper"><header><p class="as">Votas como <b>${esc(me.name)}</b></p><p>Categoría ${step+1} de ${cs.length}</p><h2 tabindex="-1">${esc(c.name)}</h2></header>
+  app.innerHTML=`<div class="ballot">${prog}<section class="paper"><header><div class="as"><span class="memed">${med(me)}</span><div>Votas como <b>${esc(me.name)}</b>${mine()}</div></div><p>Categoría ${step+1} de ${cs.length}</p><h2 tabindex="-1">${esc(c.name)}</h2></header>
   <div class="opts" role="radiogroup" aria-label="${esc(c.name)}">${order(c).map(id=>D.people.find(p=>p.id===id)).filter(Boolean).map(p=>`<button class="opt" role="radio" aria-checked="${draft[c.id]===p.id}" data-id="${esc(p.id)}">${med(p)}<span>${esc(p.name)}</span></button>`).join('')}</div>
   <div class="nav"><button class="lnk" id="bk">${step?'Anterior':'No soy '+esc(me.name)}</button><button class="btn" id="nx" ${draft[c.id]?'':'disabled'}>Siguiente</button></div></section></div>`;
-  $('h2').focus({preventScroll:true});
+  $('h2').focus({preventScroll:true});wireMine();
   $('#bk').onclick=()=>{if(step){step--;ballot()}else home()};
   $('#nx').onclick=()=>{step++;ballot()};
   let lock=0;app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(lock)return;lock=1;
@@ -299,15 +305,15 @@ function review(cs,prog){
   app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{step=+b.dataset.i;ballot()});
   $('#bk').onclick=()=>{step=cs.length-1;ballot()};
   $('#ok').onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Enviando…';
-    try{const who=me;await api('vote',{voter:who.id,picks:draft});who.voted=true;D=null;LS.set('draft-'+who.id,null);done(who)}
+    try{const who=me;await api('vote',{voter:who.id,picks:draft});who.voted=true;LS.set('draft-'+who.id,null);done(who)}
     catch(x){try{D=await api('load')}catch(_){}
       if(x.status===400&&D.people.some(p=>p.id===me.id)){active().forEach(c=>{if(!c.nom.includes(draft[c.id]))delete draft[c.id]});const i=active().findIndex(c=>!draft[c.id]);if(i>=0){step=i;return ballot()}}
       if(x.status===409||x.status===403||x.status===400)return home(x.message);
       b.disabled=false;b.textContent='Enviar votos';$('#er').textContent=x.message}};
 }
-function done(p){scrollTo(0,0);confetti(90);
-  app.innerHTML=`<div class="top" style="margin:auto">${cup}<h1>¡Gracias, ${esc(p.name)}!</h1><p>Tus votos quedaron en el sobre. Los ganadores se conocen en la gala.</p><button class="btn" id="hm">Volver al inicio</button></div>`;
-  $('#hm').onclick=()=>show()}
+function done(p){me=p;scrollTo(0,0);confetti(90);
+  app.innerHTML=`<div class="top" style="margin:auto">${cup}<h1>¡Gracias, ${esc(p.name)}!</h1><p>Tus votos quedaron en el sobre. Los ganadores se conocen en la gala.</p><span class="memed big">${med(p)}</span>${mine()}<button class="btn" id="hm">Volver al inicio</button></div>`;
+  me=p;wireMine();$('#hm').onclick=()=>{D=null;show()}}
 
 /* ---------- admin ---------- */
 function gate(err=''){
@@ -319,7 +325,7 @@ function gate(err=''){
     try{LS.set('token',(await api('login',{pass:$('#pw').value})).token);show()}catch(x){if(x.status===409)return show();gate(x.message)}};
 }
 let timer=0,saving=null,dirty=false;
-const cfg=()=>({rev:D.rev,title:D.title,open:D.open,people:D.people.map(p=>({id:p.id,name:p.name})),cats:D.cats});
+const cfg=()=>({rev:D.rev,fotos:D.fotos,title:D.title,open:D.open,people:D.people.map(p=>({id:p.id,name:p.name})),cats:D.cats});
 const stat=t=>{const s=$('#st');if(s)s.textContent=t};
 function queue(){dirty=true;stat('Guardando…');clearTimeout(timer);timer=setTimeout(flush,600)}
 async function flush(){clearTimeout(timer);if(saving)await saving;if(!dirty)return true;dirty=false;
@@ -331,15 +337,34 @@ function sure(title,text,yes,fn){const d=document.createElement('dialog');d.clas
   d.innerHTML=`<h2>${esc(title)}</h2><p>${esc(text)}</p><div class="bar"><button class="btn no" autofocus>Cancelar</button><button class="btn yes">${esc(yes)}</button></div>`;
   d.querySelector('.no').onclick=()=>d.close();d.querySelector('.yes').onclick=()=>{d.close();fn()};
   d.onclick=e=>{if(e.target===d)d.close()};d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
-// achica la foto en el teléfono antes de subirla
-async function shrink(f){const u=URL.createObjectURL(f);try{const i=new Image();await new Promise((ok,no)=>{i.onload=ok;i.onerror=()=>no(new Error('No pude leer esa foto. Prueba con otra, en JPG o PNG.'));i.src=u});
-  const m=LIVE?720:300,k=Math.min(1,m/Math.min(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.min(Math.round(i.naturalHeight*k),c.width*2);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,Math.round(i.naturalHeight*k));
-  return c.toDataURL('image/jpeg',.84).split(',')[1]}finally{URL.revokeObjectURL(u)}}
+// encuadre: se arrastra y se acerca; sale cuadrada y achicada desde el mismo teléfono
+async function crop(f){const u=URL.createObjectURL(f),i=new Image();
+  try{await new Promise((ok,no)=>{i.onload=ok;i.onerror=()=>no(new Error('No pude leer esa foto. Prueba con otra, en JPG o PNG.'));i.src=u})}catch(e){URL.revokeObjectURL(u);throw e}
+  return new Promise(done=>{const d=document.createElement('dialog');d.className='dlg crop';
+    d.innerHTML='<h2>Encuadra la cara</h2><div class="cv"><i></i></div><label class="zm">Zoom<input type="range" min="1" max="6" step="0.01" value="1" aria-label="Zoom"></label><div class="bar"><button class="btn no">Cancelar</button><button class="btn" id="cok">Usar foto</button></div>';
+    const v=d.querySelector('.cv'),z=d.querySelector('input');i.draggable=false;i.alt='';v.prepend(i);document.body.append(d);d.showModal();
+    const W=v.clientWidth,k0=W/Math.min(i.naturalWidth,i.naturalHeight);let k=k0,x=(W-i.naturalWidth*k)/2,y=Math.min(0,(W-i.naturalHeight*k)*.2),res=null;
+    const put=()=>{const w=i.naturalWidth*k,h=i.naturalHeight*k;x=Math.min(0,Math.max(W-w,x));y=Math.min(0,Math.max(W-h,y));i.style.width=w+'px';i.style.height=h+'px';i.style.transform=`translate(${x}px,${y}px)`};
+    const zoom=(n,cx=W/2,cy=W/2)=>{n=Math.min(6,Math.max(1,n));const q=k0*n/k;x=cx-(cx-x)*q;y=cy-(cy-y)*q;k=k0*n;z.value=n;put()};
+    z.oninput=()=>zoom(+z.value);v.onwheel=e=>{e.preventDefault();const b=v.getBoundingClientRect();zoom(k/k0*(e.deltaY<0?1.12:.89),e.clientX-b.left,e.clientY-b.top)};
+    const P=new Map();v.onpointerdown=e=>{e.preventDefault();v.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY])};
+    v.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;const g=()=>{const[a,b]=[...P.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])},was=P.size===2?g():0;
+      P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===2){const b=v.getBoundingClientRect(),[p,q]=[...P.values()];if(was>0)zoom(k/k0*g()/was,(p[0]+q[0])/2-b.left,(p[1]+q[1])/2-b.top)}else{x+=e.clientX-o[0];y+=e.clientY-o[1];put()}};
+    v.onpointerup=v.onpointercancel=e=>P.delete(e.pointerId);
+    d.querySelector('.no').onclick=()=>d.close();
+    d.querySelector('#cok').onclick=()=>{const S=LIVE?640:300,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d'),q=S/W;g.fillStyle='#fff';g.fillRect(0,0,S,S);g.drawImage(i,x*q,y*q,i.naturalWidth*k*q,i.naturalHeight*k*q);res=c.toDataURL('image/jpeg',.85).split(',')[1];d.close()};
+    d.onclose=()=>{d.remove();URL.revokeObjectURL(u);done(res)};put()})}
+// link discreto para que cada persona ponga su foto
+const mine=()=>D?.open&&D.fotos?`<label class="mf"><span>${me.foto?'Cambiar mi foto':'Subir mi foto'}</span><input type="file" id="mf" accept="image/jpeg,image/png,image/webp"></label><p class="mfe" id="mfe" role="alert"></p>`:'';
+function wireMine(){const x=$('#mf');if(!x)return;const p=me,sp=x.parentNode.querySelector('span'),say=t=>{const e=$('#mfe');if(e)e.textContent=t};
+  x.onchange=async()=>{const f=x.files[0];x.value='';if(!f)return;say('');const t=sp.textContent;
+    try{const img=await crop(f);if(!img)return;sp.textContent='Subiendo…';p.foto=(await api('mifoto',{id:p.id,img})).foto;sp.textContent='Cambiar mi foto';document.querySelectorAll('.memed').forEach(e=>e.innerHTML=med(p));app.querySelectorAll('.opt').forEach(b=>{if(b.dataset.id===p.id)b.querySelector('.med').outerHTML=med(p)})}
+    catch(e){sp.textContent=t;say(e.message)}}}
 function admin(){
   const v=D.people.filter(p=>p.voted).length;
   app.innerHTML=`<div class="adm"><div class="bar"><h1>Administración</h1><span id="st" role="status"></span></div>
   <section class="paper"><div class="bar"><div><span class="big">${v} de ${D.people.length}</span><p>${v===1?'persona ya votó':'personas ya votaron'}</p></div><button class="btn" id="gl">Ir a la gala</button></div>
-   <div class="bar" style="margin-top:14px"><label class="sw"><input type="checkbox" id="op" ${D.open?'checked':''}>Votación abierta</label><span><button class="lnk" id="rf">Actualizar</button><button class="lnk" id="hm">Ver votación</button><button class="lnk" id="out">Salir</button></span></div>
+   <div class="bar" style="margin-top:14px"><label class="sw"><input type="checkbox" id="op" ${D.open?'checked':''}>Votación abierta</label><label class="sw"><input type="checkbox" id="fo" ${D.fotos?'checked':''}>Cada persona puede subir su foto</label><span><button class="lnk" id="rf">Actualizar</button><button class="lnk" id="hm">Ver votación</button><button class="lnk" id="out">Salir</button></span></div>
    <label style="display:block;margin-top:12px">Nombre del evento<input class="fld" id="ti" maxlength="60" value="${esc(D.title)}"></label><div><button class="ic out" id="bu" style="margin-top:14px;color:var(--ink)">${LIVE?'Descargar respaldo':'Copiar respaldo'}</button></div>${LIVE?'':'<button class="ic out" id="fl" style="margin-top:14px;color:var(--hi)">Rellenar con votos de prueba</button>'}</section>
   <p class="err" id="er" role="alert" style="margin:0"></p>
   <section class="paper"><h2>Personas</h2><p class="hint">Aparecen en la lista inicial para identificarse. Puedes pegar varias separadas por coma. Toca el ícono redondo para poner una foto.</p>
@@ -357,6 +382,7 @@ function admin(){
   $('#rf').onclick=async()=>{if(await flush())show()};
   $('#out').onclick=async()=>{if(await flush()){LS.set('token',null);go('')}};
   $('#op').onchange=e=>{D.open=e.target.checked;queue()};
+  $('#fo').onchange=e=>{D.fotos=e.target.checked;queue()};
   $('#ti').onchange=e=>{D.title=e.target.value.trim()||D.title;e.target.value=D.title;queue()};
   $('#fp').onsubmit=e=>{e.preventDefault();let k=0;
     for(const n of $('#np').value.split(/[,;\n]/).map(x=>x.replace(/\s+/g,' ').trim().slice(0,40)).filter(Boolean)){
@@ -370,8 +396,8 @@ function admin(){
   on('[data-dp]',b=>sure(`¿Quitar a ${nameOf('people',b.dataset.dp)}?`,'Sale de la lista y de todas las categorías. Su papeleta y los votos que recibió dejan de contar.','Sí, quitar',()=>{const id=b.dataset.dp;D.people=D.people.filter(p=>p.id!==id);D.cats.forEach(c=>c.nom=c.nom.filter(x=>x!==id));again()}));
   on('[data-dc]',b=>sure(`¿Quitar «${nameOf('cats',b.dataset.dc)}»?`,'Los votos de esta categoría dejan de contar.','Sí, quitar',()=>{D.cats=D.cats.filter(c=>c.id!==b.dataset.dc);again()}));
   on('[data-mv]',b=>{const i=+b.dataset.mv,j=i+ +b.dataset.d;[D.cats[i],D.cats[j]]=[D.cats[j],D.cats[i]];again()});
-  app.querySelectorAll('[data-ph]').forEach(x=>x.onchange=async()=>{const f=x.files[0];if(!f)return;$('#er').textContent='';stat('Subiendo foto…');
-    try{const img=await shrink(f);if(!await flush())return;D=await api('foto',{id:x.dataset.ph,img});const y=scrollY;admin();scrollTo(0,y);stat('Foto guardada')}
+  app.querySelectorAll('[data-ph]').forEach(x=>x.onchange=async()=>{const f=x.files[0];if(!f)return;$('#er').textContent='';stat('Foto…');
+    try{const img=await crop(f);x.value='';if(!img){stat('');return}if(!await flush())return;D=await api('foto',{id:x.dataset.ph,img});const y=scrollY;admin();scrollTo(0,y);stat('Foto guardada')}
     catch(e){if(e.status===401)return gate(e.message);stat('');$('#er').textContent=e.message;$('#er').scrollIntoView({block:'center'})}});
   $('#bu').onclick=async()=>{if(!await flush())return;try{const t=JSON.stringify(await api('backup'),null,1);
     if(LIVE){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download='respaldo-premios.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);stat('Respaldo descargado')}

@@ -21,6 +21,7 @@
       case'login':if(d.pass!==n.auth)throw new Fail(403,'Contraseña incorrecta.');return{token:'demo'};
       case'save':adm();save(n,structuredClone(d.cfg));break;
       case'foto':adm();setFoto(n,d.id,'data:image/jpeg;base64,'+d.img);break;
+      case'mifoto':{const f='data:image/jpeg;base64,'+d.img;setMine(n,d.id,key,f);s=n;LS.set('demo',s);return{foto:f}}
       case'unvote':adm();if(d.id==='*')n.votes={};else delete n.votes[d.id];break;
       case'fill':adm();fill(n);break;
       case'backup':adm();return{estado:{title:n.title,people:n.people,cats:n.cats},votos:n.votes,resultados:results(n,n.votes)};

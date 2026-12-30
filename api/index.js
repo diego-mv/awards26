@@ -1,5 +1,5 @@
 import { createHmac, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
-import { Fail, ballotOf, empty, results, sameBallot, save, setFoto, view } from '../lib/core.js';
+import { Fail, ballotOf, canFoto, empty, results, sameBallot, save, setFoto, setMine, view } from '../lib/core.js';
 import { store } from '../lib/store.js';
 
 const STATE = 'estado.json', V = 'votos/';
@@ -53,6 +53,13 @@ function admin(s, t) {
 }
 const json = (d, status = 200) => Response.json(d, { status, headers: { 'cache-control': 'no-store' } });
 
+async function keepFoto({ id, img }) {
+  const buf = Buffer.from(String(img || ''), 'base64');
+  if (buf.length < 100 || buf.length > 1e6 || buf[0] !== 0xff || buf[1] !== 0xd8) throw new Fail(400, 'No pude leer esa foto. Prueba con otra.');
+  const f = `${id}-${Date.now()}.jpg`;
+  await store.create('fotos/' + f, buf, 'image/jpeg');
+  return f;
+}
 export async function POST(req) {
   try {
     const b = await req.json().catch(() => ({}));
@@ -84,11 +91,16 @@ export async function POST(req) {
       case 'foto': {
         const { s } = await state(); admin(s, b.token);
         if (!s.people.some(p => p.id === b.id)) throw new Fail(400, 'Esa persona ya no está en la lista.');
-        const img = Buffer.from(String(b.img || ''), 'base64');
-        if (img.length < 100 || img.length > 2e6 || img[0] !== 0xff || img[1] !== 0xd8) throw new Fail(400, 'No pude leer esa foto. Prueba con otra.');
-        const f = `${b.id}-${Date.now()}.jpg`;
-        await store.create('fotos/' + f, img, 'image/jpeg');
+        const f = await keepFoto(b);
         return json(await full(await change(s => setFoto(s, b.id, f))));
+      }
+
+      // La sube la propia persona desde su teléfono
+      case 'mifoto': {
+        canFoto((await state()).s, b.id, b.key);
+        const f = await keepFoto(b);
+        await change(s => setMine(s, b.id, b.key, f));
+        return json({ foto: f });
       }
 
       // Borrar votos no destruye: la papeleta pasa a borrados/
@@ -103,7 +115,7 @@ export async function POST(req) {
 
       case 'backup': {
         const { s } = await state(); admin(s, b.token);
-        const { auth, ...pub } = s;
+        const { auth, ...pub } = s; pub.people = s.people.map(({ fk, fn, ...p }) => p);
         return json({ fecha: new Date().toISOString(), estado: pub, votos: await votesOf(s), resultados: results(s, await votesOf(s)) });
       }
     }
