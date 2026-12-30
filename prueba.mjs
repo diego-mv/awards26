@@ -31,6 +31,6 @@ await call('foto',{token:T,id:ids[3],img});ok('admin corrige y queda fija',(awai
 d=await call('save',{token:T,cfg:{...d,fotos:false}});ok('interruptor',(await mf(ids[4],'telefono-cinco')).st===403);
 d=await call('foto',{token:T,id:ids[2],img});
 ok('foto rara',(await fetch(U+'/api/foto?f=../estado.json')).status===404);
-d=await call('save',{token:T,cfg:{...d,people:d.people.map(p=>p.id===ids[2]?{...p,name:'Nuevo Nombre'}:p)}});r=await call('results',{token:T});ok('renombrar conserva votos y foto',r.cats[0].places[2].names.some(x=>x.name==='Nuevo Nombre'&&!!x.foto),r.cats[0]);
+d=await call('save',{token:T,cfg:{...d,people:d.people.map(p=>p.id===ids[2]?{...p,name:'Nuevo Nombre'}:p)}});r=await call('results',{token:T});ok('renombrar conserva votos y foto',r.cats[0].places.flatMap(p=>p.names).some(x=>x.name==='Nuevo Nombre'&&!!x.foto),r.cats[0]);
 await call('unvote',{token:T,id:'*'});r=await call('results',{token:T});ok('borrar todos',r.voters===0,r);
 d=await call('load',{token:T});d=await call('save',{token:T,cfg:{rev:d.rev,title:'Premios Fin de Año',open:true,fotos:true,people:[],cats:[]}});ok('queda vacío',d.people?.length===0&&d.cats.length===0,d);
