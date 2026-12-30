@@ -372,8 +372,8 @@ async function catsImage(){
   const wrap=(t,f,m)=>{let o=cut(t,f,m);if(o.length>1)for(let k=m;k>m*.35;k-=20){const q=cut(t,f,k);if(q.length>o.length||q.some(l=>x.measureText(l).width>m))break;if(q.every(l=>x.measureText(l).width<=k))o=q}return o};
   let tz=84;while(tz>40&&(wrap(D.title,F(900,tz),W-140).length>2||D.title.split(' ').some(w=>(x.font=F(900,tz),x.measureText(w).width>W-140))))tz-=4;
   const T=wrap(D.title,F(900,tz),W-140),top=440+T.length*tz*1.06+110;
-  let z=60,L,h;do{z-=2;L=D.cats.map(k=>wrap(k.name,F(800,z),W-240));h=L.reduce((a,l)=>a+l.length*z*1.12+z*.95,0)}while(z>26&&top+h+150>1920);
-  const H=Math.max(1350,Math.ceil(top+h+150));c.width=W;c.height=H;
+  let z=60,L,h;do{z-=2;L=D.cats.map(k=>wrap(k.name,F(800,z),W-240));h=L.reduce((a,l)=>a+l.length*z*1.12+z*.95,0)}while(z>26&&top+h+80>1920);
+  const H=Math.max(1350,Math.ceil(top+h+80));c.width=W;c.height=H;
   x.fillStyle='#000';x.fillRect(0,0,W,H);
   let g=x.createRadialGradient(W/2,H*1.05,60,W/2,H*1.05,H*1.1);g.addColorStop(0,'rgba(255,200,61,.26)');g.addColorStop(1,'rgba(255,200,61,.03)');x.fillStyle=g;
   for(let a=0;a<180;a+=9){const p=(a+1)*Math.PI/180,q=(a+5)*Math.PI/180;x.beginPath();x.moveTo(W/2,H*1.05);x.lineTo(W/2-Math.cos(p)*H*2,H*1.05-Math.sin(p)*H*2);x.lineTo(W/2-Math.cos(q)*H*2,H*1.05-Math.sin(q)*H*2);x.fill()}
@@ -385,10 +385,9 @@ async function catsImage(){
   x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle='#fff';x.font=F(900,tz);let y=440+tz*.95;for(const l of T){x.fillText(l,W/2,y);y+=tz*1.06}
   x.fillStyle='#ffc83d';x.font='700 44px Archivo, sans-serif';x.fillText(D.cats.length===1?'La categoría':'Las '+D.cats.length+' categorías',W/2,y-tz*.95+64);
   // lista centrada en el espacio que queda
-  y=top+Math.max(0,(H-150-top-h)/2);
+  y=top+Math.max(0,(H-80-top-h)/2);
   L.forEach((l,i)=>{const bh=l.length*z*1.12+z*.95-14;x.fillStyle='rgba(20,16,8,.86)';x.strokeStyle='#ffc83d';x.lineWidth=3;x.beginPath();x.roundRect?x.roundRect(80,y,W-160,bh,22):x.rect(80,y,W-160,bh);x.fill();x.stroke();
     x.fillStyle='#fff';x.font=F(800,z);l.forEach((t,j)=>x.fillText(t,W/2,y+bh/2-(l.length-1)*z*.56+j*z*1.12+z*.35));y+=bh+14});
-  x.fillStyle='#e3dccb';x.font='600 36px Archivo, sans-serif';x.fillText(LIVE?'Vota en '+location.host:'¡Nos vemos en la gala!',W/2,H-62);
   return new Promise(ok=>c.toBlob(ok,'image/jpeg',.92))}
 async function shareCats(){
   const b=await catsImage();if(!b)throw new Error('No se pudo crear la imagen. Intenta de nuevo.');
