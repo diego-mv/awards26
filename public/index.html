@@ -271,7 +271,7 @@ function home(err=''){
   me=null;const has=active().length;
   const sub=!D.people.length||!has?'Las nominaciones se anuncian pronto.':!D.open?'La votación está cerrada. ¡Nos vemos en la gala!':'';
   app.innerHTML=`<div class="hero"><div><h1>${esc(D.title)}</h1>${sub?`<p>${sub}</p>`:''}</div>${cup}</div>${sub?'':'<div class="ask"><h2>¿Quién eres?</h2><p>Toca tu nombre para votar</p></div>'}
-  ${has?`<div class="names">${D.people.map(p=>{return`<button class="nm" data-id="${esc(p.id)}" ${!D.open||p.voted?'disabled':''}>${med(p)}<span>${esc(p.name)}</span>${p.voted?'<small>Ya votó</small>':''}</button>`}).join('')}</div>`:''}
+  ${has?`<div class="names">${[...D.people].sort(byName).map(p=>{return`<button class="nm" data-id="${esc(p.id)}" ${!D.open||p.voted?'disabled':''}>${med(p)}<span>${esc(p.name)}</span>${p.voted?'<small>Ya votó</small>':''}</button>`}).join('')}</div>`:''}
   <p class="err" role="alert">${esc(err)}</p><div class="foot">${LIVE?'':'Vista previa con nombres de ejemplo. '}<button class="lnk" id="ad">Soy el admin</button></div>`;
   $('#ad').onclick=()=>go('admin');
   app.querySelectorAll('.nm').forEach(b=>b.onclick=()=>{
@@ -279,14 +279,14 @@ function home(err=''){
     active().forEach(c=>{if(!c.nom.includes(draft[c.id]))delete draft[c.id]});
     const i=active().findIndex(c=>!draft[c.id]);step=i<0?active().length:i;ballot()});
 }
-// orden al azar por votante y categoría, siempre el mismo si vuelve atrás: nadie gana por salir primero en la lista
-const order=c=>{const h=t=>{let x=2166136261;for(const k of t)x=Math.imul(x^k.charCodeAt(0),16777619);x^=x>>>16;x=Math.imul(x,2246822507);x^=x>>>13;x=Math.imul(x,3266489909);return(x^x>>>16)>>>0};return[...c.nom].map(i=>[h(key+me.id+c.id+i),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])};
+// orden alfabético, igual en "¿Quién eres?" y en cada categoría
+const byName=(a,b)=>a.name.localeCompare(b.name,'es',{sensitivity:'base'});
 function ballot(){
   const cs=active(),c=cs[step];scrollTo(0,0);
   const prog=`<div class="prog" aria-hidden="true">${cs.map((x,i)=>`<i class="${draft[x.id]?'on':''}"></i>`).join('')}</div>`;
   if(!c)return review(cs,prog);
   app.innerHTML=`<div class="ballot">${prog}<section class="paper"><header><div class="as"><span class="memed">${med(me)}</span><div>Votas como <b>${esc(me.name)}</b>${mine()}</div></div><p>Categoría ${step+1} de ${cs.length}</p><h2 tabindex="-1">${esc(c.name)}</h2></header>
-  <div class="opts" role="radiogroup" aria-label="${esc(c.name)}">${order(c).map(id=>D.people.find(p=>p.id===id)).filter(Boolean).map(p=>`<button class="opt" role="radio" aria-checked="${draft[c.id]===p.id}" data-id="${esc(p.id)}">${med(p)}<span>${esc(p.name)}</span></button>`).join('')}</div>
+  <div class="opts" role="radiogroup" aria-label="${esc(c.name)}">${c.nom.map(id=>D.people.find(p=>p.id===id)).filter(Boolean).sort(byName).map(p=>`<button class="opt" role="radio" aria-checked="${draft[c.id]===p.id}" data-id="${esc(p.id)}">${med(p)}<span>${esc(p.name)}</span></button>`).join('')}</div>
   <div class="nav"><button class="lnk" id="bk">${step?'Anterior':'No soy '+esc(me.name)}</button><button class="btn" id="nx" ${draft[c.id]?'':'disabled'}>Siguiente</button></div></section></div>`;
   $('h2').focus({preventScroll:true});wireMine();
   $('#bk').onclick=()=>{if(step){step--;ballot()}else home()};
