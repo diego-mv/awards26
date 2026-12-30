@@ -362,8 +362,8 @@ function wireMine(){const x=$('#mf');if(!x)return;const p=me,sp=x.parentNode.que
   x.onchange=async()=>{const f=x.files[0];x.value='';if(!f)return;say('');const t=sp.textContent;
     try{const img=await crop(f);if(!img)return;sp.textContent='Subiendo…';p.foto=(await api('mifoto',{id:p.id,img})).foto;sp.textContent='Cambiar mi foto';document.querySelectorAll('.memed').forEach(e=>e.innerHTML=med(p));app.querySelectorAll('.opt').forEach(b=>{if(b.dataset.id===p.id)b.querySelector('.med').outerHTML=med(p)})}
     catch(e){sp.textContent=t;say(e.message)}}}
-// imagen con las categorías para mandar por WhatsApp (sin nominados)
-async function catsImage(){
+// imágenes para mandar por WhatsApp: las categorías (sin nominados) o las personas (foto y nombre)
+async function poster(kind){
   const F=(w,z)=>`${w} expanded ${z}px Archivo, "Arial Black", sans-serif`;
   try{await Promise.all([document.fonts.load(F(900,60)),document.fonts.load(F(700,40)),document.fonts.load('600 40px Archivo')])}catch(e){}
   const W=1080,c=document.createElement('canvas'),x=c.getContext('2d');
@@ -372,8 +372,9 @@ async function catsImage(){
   const wrap=(t,f,m)=>{let o=cut(t,f,m);if(o.length>1)for(let k=m;k>m*.35;k-=20){const q=cut(t,f,k);if(q.length>o.length||q.some(l=>x.measureText(l).width>m))break;if(q.every(l=>x.measureText(l).width<=k))o=q}return o};
   let tz=84;while(tz>40&&(wrap(D.title,F(900,tz),W-140).length>2||D.title.split(' ').some(w=>(x.font=F(900,tz),x.measureText(w).width>W-140))))tz-=4;
   const T=wrap(D.title,F(900,tz),W-140),top=440+T.length*tz*1.06+110;
-  let z=60,L,h;do{z-=2;L=D.cats.map(k=>wrap(k.name,F(800,z),W-240));h=L.reduce((a,l)=>a+l.length*z*1.12+z*.95,0)}while(z>26&&top+h+80>1920);
-  const H=Math.max(1350,Math.ceil(top+h+80));c.width=W;c.height=H;
+  const ppl=kind==='people'?[...D.people].sort(byName):[],n=ppl.length,co=n<5?2:n<10?3:n<21?4:5,gp=co>3?20:28,cw=(W-140-gp*(co-1))/co,nz=co===2?44:co===3?36:co===4?30:24,ch=cw+nz*2.1;
+  let z=60,L,h;if(kind==='people')h=Math.ceil(n/co)*(ch+gp)-gp;else do{z-=2;L=D.cats.map(k=>wrap(k.name,F(800,z),W-240));h=L.reduce((a,l)=>a+l.length*z*1.12+z*.95,0)}while(z>26&&top+h+80>1920);
+  const H=Math.max(kind==='people'?0:1350,Math.ceil(top+h+80));c.width=W;c.height=H;
   x.fillStyle='#000';x.fillRect(0,0,W,H);
   let g=x.createRadialGradient(W/2,H*1.05,60,W/2,H*1.05,H*1.1);g.addColorStop(0,'rgba(255,200,61,.26)');g.addColorStop(1,'rgba(255,200,61,.03)');x.fillStyle=g;
   for(let a=0;a<180;a+=9){const p=(a+1)*Math.PI/180,q=(a+5)*Math.PI/180;x.beginPath();x.moveTo(W/2,H*1.05);x.lineTo(W/2-Math.cos(p)*H*2,H*1.05-Math.sin(p)*H*2);x.lineTo(W/2-Math.cos(q)*H*2,H*1.05-Math.sin(q)*H*2);x.fill()}
@@ -383,17 +384,25 @@ async function catsImage(){
   const defs=document.querySelector('#cup').parentNode,sym=document.querySelector('#cup').innerHTML,gr=[...defs.querySelectorAll('linearGradient,radialGradient')].map(e=>e.outerHTML).join('');
   try{const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="660" viewBox="0 0 200 330"><defs>${gr}</defs>${sym}</svg>`)});x.drawImage(im,W/2-112,50,224,370)}catch(e){}
   x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle='#fff';x.font=F(900,tz);let y=440+tz*.95;for(const l of T){x.fillText(l,W/2,y);y+=tz*1.06}
-  x.fillStyle='#ffc83d';x.font='700 44px Archivo, sans-serif';x.fillText(D.cats.length===1?'La categoría':'Las '+D.cats.length+' categorías',W/2,y-tz*.95+64);
+  x.fillStyle='#ffc83d';x.font='700 44px Archivo, sans-serif';x.fillText(kind==='people'?N(n,'participante','participantes'):D.cats.length===1?'La categoría':'Las '+D.cats.length+' categorías',W/2,y-tz*.95+64);
+  if(kind==='people'){
+    const im=await Promise.all(ppl.map(p=>p.foto?new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=fotoUrl(p.foto)}):null));
+    ppl.forEach((p,i)=>{const ro=i/co|0,inr=Math.min(co,n-ro*co),px=(W-inr*cw-(inr-1)*gp)/2+(i%co)*(cw+gp),py=top+ro*(ch+gp),box=()=>{x.beginPath();x.roundRect?x.roundRect(px,py,cw,ch,24):x.rect(px,py,cw,ch)};
+      x.save();box();x.clip();x.fillStyle='#1a1712';x.fillRect(px,py,cw,ch);const e=im[i];
+      if(e){const q=Math.min(e.naturalWidth,e.naturalHeight);x.drawImage(e,(e.naturalWidth-q)/2,(e.naturalHeight-q)*.25,q,q,px,py,cw,cw)}
+      else{const g=x.createRadialGradient(px+cw/2,py,10,px+cw/2,py,cw);g.addColorStop(0,'#8a6526');g.addColorStop(1,'#241c12');x.fillStyle=g;x.fillRect(px,py,cw,cw);x.save();x.beginPath();x.rect(px,py,cw,cw);x.clip();x.fillStyle='#ffe08a';x.beginPath();x.arc(px+cw/2,py+cw*.37,cw*.18,0,7);x.fill();x.beginPath();x.ellipse(px+cw/2,py+cw,cw*.36,cw*.38,0,0,7);x.fill();x.restore()}
+      let f=nz;x.font=F(800,f);while(x.measureText(p.name).width>cw-20&&f>14)x.font=F(800,--f);x.fillStyle='#fff';x.fillText(p.name,px+cw/2,py+cw+(ch-cw)/2+f*.36);x.restore();x.strokeStyle='#ffc83d';x.lineWidth=3;box();x.stroke()});
+  }else{
   // lista centrada en el espacio que queda
   y=top+Math.max(0,(H-80-top-h)/2);
   L.forEach((l,i)=>{const bh=l.length*z*1.12+z*.95-14;x.fillStyle='rgba(20,16,8,.86)';x.strokeStyle='#ffc83d';x.lineWidth=3;x.beginPath();x.roundRect?x.roundRect(80,y,W-160,bh,22):x.rect(80,y,W-160,bh);x.fill();x.stroke();
-    x.fillStyle='#fff';x.font=F(800,z);l.forEach((t,j)=>x.fillText(t,W/2,y+bh/2-(l.length-1)*z*.56+j*z*1.12+z*.35));y+=bh+14});
+    x.fillStyle='#fff';x.font=F(800,z);l.forEach((t,j)=>x.fillText(t,W/2,y+bh/2-(l.length-1)*z*.56+j*z*1.12+z*.35));y+=bh+14})}
   return new Promise(ok=>c.toBlob(ok,'image/jpeg',.92))}
-async function shareCats(){
-  const b=await catsImage();if(!b)throw new Error('No se pudo crear la imagen. Intenta de nuevo.');
-  const f=new File([b],'categorias-premios.jpg',{type:'image/jpeg'}),u=URL.createObjectURL(b),can=!!navigator.canShare?.({files:[f]});
+async function shareImg(kind){
+  const ti=kind==='people'?'Participantes':'Categorías',fn=kind==='people'?'participantes-premios.jpg':'categorias-premios.jpg',b=await poster(kind);if(!b)throw new Error('No se pudo crear la imagen. Intenta de nuevo.');
+  const f=new File([b],fn,{type:'image/jpeg'}),u=URL.createObjectURL(b),can=!!navigator.canShare?.({files:[f]});
   const d=document.createElement('dialog');d.className='dlg shr';
-  d.innerHTML=`<h2>Categorías</h2><img src="${u}" alt="Imagen con las categorías de los premios"><p class="shm">${can?'Toca Enviar y elige WhatsApp.':LIVE?'Descárgala y adjúntala en WhatsApp. Desde el celular puedes enviarla directo.':'En la web real, desde el celular, se envía directo a WhatsApp.'}</p><div class="bar"><button class="btn no">Cerrar</button>${can?'<button class="btn" id="sgo">Enviar</button>':LIVE?`<a class="btn" href="${u}" download="categorias-premios.jpg">Descargar</a>`:''}</div>`;
+  d.innerHTML=`<h2>${ti}</h2><img src="${u}" alt="${ti} de los premios"><p class="shm">${can?'Toca Enviar y elige WhatsApp.':LIVE?'Descárgala y adjúntala en WhatsApp. Desde el celular puedes enviarla directo.':'En la web real, desde el celular, se envía directo a WhatsApp.'}</p><div class="bar"><button class="btn no">Cerrar</button>${can?'<button class="btn" id="sgo">Enviar</button>':LIVE?`<a class="btn" href="${u}" download="${fn}">Descargar</a>`:''}</div>`;
   d.querySelector('.no').onclick=()=>d.close();d.onclose=()=>{d.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
   if(can)d.querySelector('#sgo').onclick=async()=>{try{await navigator.share({files:[f]});d.close()}catch(e){if(e.name!=='AbortError')d.querySelector('.shm').textContent='No se pudo abrir WhatsApp. Mantén presionada la imagen para compartirla.'}};
   document.body.append(d);d.showModal()}
@@ -407,10 +416,11 @@ function admin(){
   <section class="paper"><h2>Personas</h2><p class="hint">Aparecen en la lista inicial para identificarse. Puedes pegar varias separadas por coma. Toca el ícono redondo para poner una foto.</p>
    <form class="add" id="fp"><input class="fld" id="np" placeholder="Nombre" aria-label="Nombre de la persona" autocomplete="off"><button class="btn">Agregar</button></form>
    <ul class="ppl">${D.people.map(p=>`<li><label class="ph" title="Cambiar foto">${med(p)}<input type="file" accept="image/jpeg,image/png,image/webp" data-ph="${esc(p.id)}" aria-label="Foto de ${esc(p.name)}"></label><input data-p="${esc(p.id)}" value="${esc(p.name)}" maxlength="40" aria-label="Nombre">${p.voted?'<span class="tag">Votó</span>':''}<button class="ic out" data-un="${esc(p.id)}" ${p.voted?`aria-label="Borrar votos de ${esc(p.name)}"`:'disabled'}>${p.voted?'Borrar votos':'Aún no vota'}</button><button class="ic" data-dp="${esc(p.id)}" aria-label="Quitar a ${esc(p.name)}">Quitar</button></li>`).join('')}</ul>
+   ${D.people.length?'<button class="wa" data-k="people"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Enviar participantes por WhatsApp</button>':''}
    <button class="ic out" id="ua" style="margin-top:12px" ${v?'':'disabled'}>Borrar todos los votos</button></section>
   <section class="paper"><h2>Categorías</h2><p class="hint">Cada una parte con todas las personas nominadas. Toca un nombre para sacarlo o ponerlo.</p>
    <form class="add" id="fc"><input class="fld" id="nc" placeholder="Ej: Mejor anfitrión" maxlength="80" aria-label="Nombre de la categoría" autocomplete="off"><button class="btn">Agregar</button></form>
-   ${D.cats.length?'<button class="wa" id="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Enviar categorías por WhatsApp</button>':''}
+   ${D.cats.length?'<button class="wa" data-k="cats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Enviar categorías por WhatsApp</button>':''}
    ${D.cats.map((c,i)=>`<div class="cat"><div class="r"><input data-c="${esc(c.id)}" value="${esc(c.name)}" maxlength="80" aria-label="Nombre de la categoría"><button class="ic" data-mv="${i}" data-d="-1" aria-label="Subir" ${i?'':'disabled'}>↑</button><button class="ic" data-mv="${i}" data-d="1" aria-label="Bajar" ${i<D.cats.length-1?'':'disabled'}>↓</button><button class="ic" data-dc="${esc(c.id)}">Quitar</button></div>
    <div class="chips">${D.people.map(p=>`<button class="chip" data-t="${esc(c.id)}" data-id="${esc(p.id)}" aria-pressed="${c.nom.includes(p.id)}">${esc(p.name)}</button>`).join('')||'<span class="hint">Agrega personas primero.</span>'}</div></div>`).join('')}</section></div>`;
   const again=f=>{const y=scrollY;admin();scrollTo(0,y);if(f)$(f)?.focus({preventScroll:true});queue()};
@@ -437,7 +447,7 @@ function admin(){
   app.querySelectorAll('[data-ph]').forEach(x=>x.onchange=async()=>{const f=x.files[0];if(!f)return;$('#er').textContent='';stat('Foto…');
     try{const img=await crop(f);x.value='';if(!img){stat('');return}if(!await flush())return;D=await api('foto',{id:x.dataset.ph,img});const y=scrollY;admin();scrollTo(0,y);stat('Foto guardada')}
     catch(e){if(e.status===401)return gate(e.message);stat('');$('#er').textContent=e.message;$('#er').scrollIntoView({block:'center'})}});
-  if($('#wa'))$('#wa').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await shareCats()}catch(x){$('#er').textContent=x.message}b.disabled=false};
+  on('.wa',async b=>{b.disabled=true;try{await shareImg(b.dataset.k)}catch(x){$('#er').textContent=x.message}b.disabled=false});
   $('#bu').onclick=async()=>{if(!await flush())return;try{const t=JSON.stringify(await api('backup'),null,1);
     if(LIVE){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download='respaldo-premios.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);stat('Respaldo descargado')}
     else{await navigator.clipboard.writeText(t);stat('Respaldo copiado')}}catch(e){e.status===401?gate(e.message):$('#er').textContent=e.message||'No se pudo hacer el respaldo.'}};
