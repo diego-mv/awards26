@@ -98,8 +98,20 @@ main{max-width:1120px;margin:0 auto;padding:40px 24px 28px;min-height:100svh;dis
 .mf{display:block;position:relative;width:fit-content;cursor:pointer;font-size:14px;color:var(--mut);text-decoration:underline;text-underline-offset:3px;padding:4px 0}.mf input{position:absolute;inset:-6px;opacity:0;cursor:pointer;font-size:0;width:calc(100% + 12px);height:calc(100% + 12px)}.mf:has(:focus-visible){outline:2px solid var(--hi)}
 .ballot header p.mfe,.mfe{font-size:14px;color:#ffb4a3;margin:0}.mfe:empty{display:none}.top .mf{margin:0 auto}
 .kid{display:inline-block;vertical-align:middle;margin-left:.6em;padding:.15em .7em;border-radius:99px;background:var(--gold);color:#000;font:700 14px/1.4 Archivo,sans-serif;letter-spacing:0;font-stretch:100%;white-space:nowrap}
-.g .kid{font-size:clamp(15px,min(2.2vw,4vh),34px)}.g h2 .kid{font-size:clamp(14px,min(1.9vw,3.4vh),30px)}.ks{font-weight:500;font-size:15px;color:var(--mut);min-height:40px}
-.cat .ks input{flex:none;width:22px;height:22px;min-height:0;margin:0}
+.g .kid{font-size:clamp(15px,min(2.2vw,4vh),34px)}.g h2 .kid{font-size:clamp(14px,min(1.9vw,3.4vh),30px)}
+.gala .gbar .btn.dipb{min-width:0;background:#fff8e6;color:#000}.gala .gbar:has(.dipb) .btn{min-width:min(44vw,190px)}
+/* diploma: papel claro y letra negra, lo más legible en un proyector barato */
+.dip{position:fixed;inset:0;z-index:30;background:#000;padding:1.6vh;color:#000;animation:dipin .5s cubic-bezier(.2,.9,.3,1)}@keyframes dipin{from{opacity:0;transform:scale(.92)}}
+.sheet{height:100%;display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,2.6fr) minmax(0,.55fr);align-items:end;gap:1vw;padding:2.6vh 2.4vw;text-align:center;background:repeating-conic-gradient(from 0deg at 50% 50%,#fff3d2 0 4deg,#fffaf0 4deg 9deg);box-shadow:inset 0 0 0 1.1vh #e0a21f,inset 0 0 0 1.6vh #fffaf0,inset 0 0 0 2vh #000}
+.sheet>.cup{width:100%;height:46vh;margin-bottom:3vh;filter:none}
+.dc{align-self:center;display:flex;flex-direction:column;align-items:center;gap:.9vh}.dc h1,.dc h2{width:100%}
+.ev{font-weight:700;font-size:clamp(14px,min(2.4vw,3.6vh),36px)}.dt{font-size:clamp(30px,min(7vw,10vh),110px);font-weight:900;color:#a86400}
+.ot,.dd{font-weight:600;font-size:clamp(14px,min(2.3vw,3.5vh),34px);line-height:1.2}.dd{font-size:clamp(13px,min(1.9vw,2.8vh),28px);margin-top:.6vh}
+.dph .med{width:25vh;height:25vh;border-radius:50%;background:#000;color:#ffc83d;border:.8vh solid #e0a21f;box-shadow:0 0 0 .5vh #000}.dph{padding:.6vh}
+.dn{font-size:clamp(34px,min(9vw,13vh),150px);font-weight:900;line-height:1}.dcat{font-size:clamp(22px,min(4.6vw,7vh),76px)}
+.dip .kid{background:#000;color:#ffc83d;font-size:clamp(13px,min(1.7vw,3vh),26px)}
+.dbar{position:absolute;right:3.6vw;top:4.4vh;display:flex;align-items:center;gap:10px;font-weight:700}.dbar .btn{min-height:40px;padding:0 18px;font-size:15px;background:#000;color:#fff}.dbar .no{background:#0002;color:#000}.dip :focus-visible{outline-color:#a86400}
+@media(max-aspect-ratio:1/1){.sheet{grid-template-columns:minmax(0,1fr);align-items:center;padding:4vh 6vw}.sheet>.cup{display:none}.dph .med{width:44vw;height:44vw}.dn{font-size:13vw}.dt{font-size:12vw}.dcat{font-size:7.4vw}.ot,.ev{font-size:17px}.dd{font-size:15px}.dc{gap:1.6vh}.dbar{top:auto;bottom:4.6vh;right:0;left:0;justify-content:center}}
 .wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;margin-top:12px;border:0;border-radius:99px;background:#25d366;color:#04240f;font-weight:750}.wa svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.wa:disabled{opacity:.6}
 .shr img{display:block;max-width:100%;max-height:52svh;margin:14px auto 0;border-radius:10px;border:1px solid var(--line)}.shr a.btn{display:grid;place-items:center;text-decoration:none}
 .crop .cv{position:relative;width:min(280px,74vw);aspect-ratio:1;margin:16px auto 10px;overflow:hidden;border-radius:12px;background:#000;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.crop img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;pointer-events:none}
@@ -136,8 +148,8 @@ main{max-width:1120px;margin:0 auto;padding:40px 24px 28px;min-height:100svh;dis
 @media(max-width:480px){.add{flex-direction:column}.adm .paper,.gate{padding:20px 16px}}
 .ppl{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 28px}
 .ppl li{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line);min-height:52px}
-.ppl input[data-p],.cat input{flex:1;border:0;border-bottom:1px solid transparent;border-radius:0;background:none;min-height:44px;padding:0;font-weight:600;font-size:16px}
-.ppl input[data-p]:hover,.cat input:hover{border-color:#5a4e3a}
+.ppl input[data-p]{flex:1;border:0;border-bottom:1px solid transparent;border-radius:0;background:none;min-height:44px;padding:0;font-weight:600;font-size:16px}
+.ppl input[data-p]:hover{border-color:#5a4e3a}
 .tag{flex:none;font-size:14px;color:var(--gold);font-weight:600}
 @media(max-width:480px){.tag{display:none}.ppl .ic{padding:0 8px}}
 .ic{flex:none;min-width:44px;min-height:44px;border:0;background:none;color:var(--mut);font-size:14px;border-radius:8px;padding:0 6px}
@@ -147,13 +159,21 @@ main{max-width:1120px;margin:0 auto;padding:40px 24px 28px;min-height:100svh;dis
 .dlg{width:min(92vw,440px);border:1px solid var(--gold);border-radius:16px;background:#14110c;color:var(--ink);padding:26px;text-align:center}
 .dlg::backdrop{background:rgba(0,0,0,.75)}.dlg h2{font-size:26px;overflow-wrap:anywhere}.dlg p{color:var(--mut);margin:12px 0 22px}
 .dlg .btn{flex:1}.dlg .no{background:#332a1b;color:var(--ink)}.dlg .yes{background:#d8402f;color:#fff}
-.cat{border-top:1px solid var(--line);padding:14px 0 16px;margin-top:16px}
-.cat .r{display:flex;align-items:center;gap:2px}
-.cat input{font:750 21px/1.2 var(--disp)}
-@media(max-width:600px){.cat .r{flex-wrap:wrap;justify-content:flex-end}.cat .r input{flex:1 0 100%}}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px dashed #5a4e3a;background:none;color:var(--mut)}
-.chip[aria-pressed=true]{background:#372b18;color:var(--hi);border:1px solid var(--gold)}
+.tabs{display:flex;gap:4px;position:sticky;top:0;z-index:3;background:#000;padding:8px 0;border-bottom:1px solid var(--line)}.tabs button{flex:1;min-height:46px;border:0;border-radius:10px;background:none;color:var(--mut);font-weight:650;padding:0 6px}.tabs b{color:var(--gold);font-weight:700}
+.tabs [aria-current=true]{background:var(--gold);color:#000}.tabs [aria-current=true] b{color:#000}
+.fold .bar{display:none}.fold textarea.fld{resize:none;margin:0;overflow:hidden}.adm .err:empty{display:none}
+@media(max-width:640px){.adm{gap:10px}.adm h1{font-size:28px}.tabs button{font-size:15px;white-space:nowrap}.adm .paper{padding:14px 14px 18px}.co{min-height:42px}}
+textarea.fld{display:block;resize:vertical;line-height:1.5;margin-bottom:8px}
+.warnb{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:#3a2c10;color:var(--hi);font-size:15px}
+.cl{list-style:none;margin:0 0 6px;padding:0}.cl li{display:flex;align-items:stretch;border-bottom:1px solid var(--line);background:#110f0c}.cl li{scroll-margin:80px 0;transition:background .5s}.cl li.mv{background:#4a3712}
+.po{position:relative;flex:none;width:50px;display:flex;align-items:center}.po b{display:grid;place-items:center;width:38px;height:34px;border:1px solid var(--line);border-radius:8px;color:var(--gold);font-size:15px;font-weight:700}.po select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}.po:hover b,.po:focus-within b{border-color:var(--gold);background:#2a2110}.po option{background:#1c1710;color:#fff}
+.co{flex:1;display:flex;align-items:center;gap:8px;min-height:46px;padding:5px 4px 5px 0;border:0;background:none;text-align:left;line-height:1.2}.co:hover span:first-of-type{color:var(--hi)}
+.co>span:first-of-type{flex:1;font-weight:650;font-size:16px;overflow-wrap:anywhere}.co .kid{flex:none;margin:0;font-size:12px}
+.co em{flex:none;font-style:normal;font-size:14px;color:var(--mut);white-space:nowrap}.co em::after{content:" ›";color:var(--gold);font-size:18px}.co em.no{color:#ffb4a3;font-weight:700}
+.dlg.ed{width:min(96vw,620px);max-height:94svh;text-align:left;padding:18px;overflow:auto}.ed[open]{display:flex;flex-direction:column;gap:10px}.eh{display:flex;gap:10px}.eh .fld{font-weight:700;font-size:18px}.dlg .eh .btn{flex:none}
+#ec{color:var(--gold);font-weight:700}.eb{display:flex;flex-wrap:wrap;gap:8px}.eb .ic{color:var(--ink)}
+.eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;overflow:auto;min-height:120px;flex:1 1 auto;padding:3px}.eg button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px;border:2px solid transparent;border-radius:12px;background:none;color:var(--mut);font-size:14px;line-height:1.15;opacity:.55}
+.eg .med{width:58px;height:58px;border-radius:50%;background:#3f2f19;filter:grayscale(1)}.eg [aria-pressed=true]{opacity:1;color:var(--ink);background:#372b18;border-color:var(--gold);font-weight:650}.eg [aria-pressed=true] .med{filter:none}
 .sw{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:600}
 .sw input{width:22px;height:22px;accent-color:var(--gold)}
 .big{font:800 44px/1 var(--disp)}
@@ -323,6 +343,7 @@ function done(p){me=p;scrollTo(0,0);confetti(90);
 
 /* ---------- admin ---------- */
 function gate(err=''){
+  document.querySelectorAll('dialog').forEach(d=>d.close());
   const nw=!D.ready;
   app.innerHTML=`<form class="paper gate"><h1>${nw?'Crea tu contraseña':'Zona del admin'}</h1><p>${nw?'Es la primera vez que se entra aquí. La contraseña que pongas ahora será la única que abra esta zona.':LIVE?'Escribe tu contraseña para entrar.':'En esta vista previa la contraseña es <b>gala2026</b>.'}</p>
   <input class="fld" id="pw" type="password" autocomplete="${nw?'new':'current'}-password" aria-label="Contraseña" ${nw?'minlength="6"':''} required><button class="btn">${nw?'Crear y entrar':'Entrar'}</button><button type="button" class="lnk" id="hm">Volver a la votación</button><p role="alert" style="color:#ffb4a3;font-weight:600">${esc(err)}</p></form>`;
@@ -411,24 +432,49 @@ async function shareImg(kind){
   d.querySelector('.no').onclick=()=>d.close();d.onclose=()=>{d.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
   if(can)d.querySelector('#sgo').onclick=async()=>{try{await navigator.share({files:[f]});d.close()}catch(e){if(e.name!=='AbortError')d.querySelector('.shm').textContent='No se pudo abrir WhatsApp. Mantén presionada la imagen para compartirla.'}};
   document.body.append(d);d.showModal()}
+let tab='gen';
+// ventana de una categoría: nombre, niños y nominados
+function editCat(id,done){
+  const get=()=>D.cats.find(c=>c.id===id);let c=get(),ch=false;if(!c)return;const d=document.createElement('dialog');d.className='dlg ed';d.setAttribute('aria-label','Editar categoría');
+  const ppl=[...D.people].sort(byName),touch=()=>{ch=true;queue();draw()};
+  d.innerHTML=`<div class="eh"><input class="fld" id="en" maxlength="80" value="${esc(c.name)}" aria-label="Nombre de la categoría"><button class="btn" id="eo">Listo</button></div>
+   <div class="bar"><label class="sw"><input type="checkbox" id="ek" ${c.kids?'checked':''}>Es de niños</label><span id="ec" role="status"></span></div>
+   <div class="eb"><button class="ic out" id="ea">Todos</button><button class="ic out" id="e0">Ninguno</button><button class="ic out" id="ex"></button></div>
+   <div class="eg">${ppl.map(p=>`<button data-id="${esc(p.id)}">${med(p)}<span>${esc(p.name)}</span></button>`).join('')||'<p>Agrega personas primero.</p>'}</div>
+   <button class="ic" id="ed" style="color:#ffb4a3">Quitar esta categoría</button>`;
+  const q=x=>d.querySelector(x),same=()=>D.cats.filter(x=>x.id!==id&&!!x.kids===!!get().kids);
+  function draw(){c=get();d.querySelectorAll('.eg button').forEach(b=>b.setAttribute('aria-pressed',c.nom.includes(b.dataset.id)));q('#ec').textContent=N(c.nom.length,'nominado','nominados');
+    const n=same().length;q('#ex').hidden=!n;q('#ex').textContent=`Copiar a las otras ${n} de ${c.kids?'niños':'adultos'}`}
+  q('#en').onchange=()=>{const v=q('#en').value.replace(/\s+/g,' ').trim();if(!v){q('#en').value=c.name;return}get().name=v;touch()};
+  q('#en').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();q('#en').blur()}};
+  q('#ek').onchange=()=>{get().kids=q('#ek').checked;touch()};
+  q('#ea').onclick=()=>{get().nom=D.people.map(p=>p.id);touch()};q('#e0').onclick=()=>{get().nom=[];touch()};
+  q('#ex').onclick=()=>{const n=same();sure(`¿Copiar a ${n.length===1?'la otra categoría':'las otras '+n.length+' categorías'} de ${c.kids?'niños':'adultos'}?`,`Quedarán con estos mismos ${N(c.nom.length,'nominado','nominados')}. Los votos ya dados a quien saques dejan de contar.`,'Sí, copiar',()=>{const nom=[...get().nom];same().forEach(x=>x.nom=[...nom]);touch();q('#ec').textContent='Copiado'})};
+  d.querySelectorAll('.eg button').forEach(b=>b.onclick=()=>{const l=get().nom,i=l.indexOf(b.dataset.id);i<0?l.push(b.dataset.id):l.splice(i,1);touch()});
+  q('#ed').onclick=()=>sure(`¿Quitar «${c.name}»?`,'Los votos de esta categoría dejan de contar.','Sí, quitar',()=>{D.cats=D.cats.filter(x=>x.id!==id);ch=true;d.close()});
+  q('#eo').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};d.onclose=()=>{d.remove();if(ch&&$('#cl'))done()};
+  document.body.append(d);draw();d.showModal();q('#eo').focus({preventScroll:true})}
 function admin(){
   const v=D.people.filter(p=>p.voted).length;
   app.innerHTML=`<div class="adm"><div class="bar"><h1>Administración</h1><span id="st" role="status"></span></div>
-  <section class="paper"><div class="bar"><div><span class="big">${v} de ${D.people.length}</span><p>${v===1?'persona ya votó':'personas ya votaron'}</p></div><button class="btn" id="gl">Ir a la gala</button></div>
+  <nav class="tabs" aria-label="Secciones">${[['gen','General'],['ppl','Personas',D.people.length],['cats','Categorías',D.cats.length]].map(([k,t,n])=>`<button data-tab="${k}" aria-current="${tab===k}">${t}${n==null?'':` <b>${n}</b>`}</button>`).join('')}</nav>
+  <section class="paper" data-sec="gen"><div class="bar"><div><span class="big">${v} de ${D.people.length}</span><p>${v===1?'persona ya votó':'personas ya votaron'}</p></div><button class="btn" id="gl">Ir a la gala</button></div>
    <div class="bar" style="margin-top:14px"><label class="sw"><input type="checkbox" id="op" ${D.open?'checked':''}>Votación abierta</label><label class="sw"><input type="checkbox" id="fo" ${D.fotos?'checked':''}>Cada persona puede subir su foto</label><span><button class="lnk" id="rf">Actualizar</button><button class="lnk" id="hm">Ver votación</button><button class="lnk" id="out">Salir</button></span></div>
    <label style="display:block;margin-top:12px">Nombre del evento<input class="fld" id="ti" maxlength="60" value="${esc(D.title)}"></label><div><button class="ic out" id="bu" style="margin-top:14px;color:var(--ink)">${LIVE?'Descargar respaldo':'Copiar respaldo'}</button></div>${LIVE?'':'<button class="ic out" id="fl" style="margin-top:14px;color:var(--hi)">Rellenar con votos de prueba</button>'}</section>
   <p class="err" id="er" role="alert" style="margin:0"></p>
-  <section class="paper"><h2>Personas</h2><p class="hint">Aparecen en la lista inicial para identificarse. Puedes pegar varias separadas por coma. Toca el ícono redondo para poner una foto.</p>
+  <section class="paper" data-sec="ppl"><h2>Personas</h2><p class="hint">Aparecen en la lista inicial para identificarse. Puedes pegar varias separadas por coma. Toca el ícono redondo para poner una foto.</p>
    <form class="add" id="fp"><input class="fld" id="np" placeholder="Nombre" aria-label="Nombre de la persona" autocomplete="off"><button class="btn">Agregar</button></form>
    <ul class="ppl">${D.people.map(p=>`<li><label class="ph" title="Cambiar foto">${med(p)}<input type="file" accept="image/jpeg,image/png,image/webp" data-ph="${esc(p.id)}" aria-label="Foto de ${esc(p.name)}"></label><input data-p="${esc(p.id)}" value="${esc(p.name)}" maxlength="40" aria-label="Nombre">${p.voted?'<span class="tag">Votó</span>':''}<button class="ic out" data-un="${esc(p.id)}" ${p.voted?`aria-label="Borrar votos de ${esc(p.name)}"`:'disabled'}>${p.voted?'Borrar votos':'Aún no vota'}</button><button class="ic" data-dp="${esc(p.id)}" aria-label="Quitar a ${esc(p.name)}">Quitar</button></li>`).join('')}</ul>
    ${D.people.length?'<button class="wa" data-k="people"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Enviar participantes por WhatsApp</button>':''}
    <button class="ic out" id="ua" style="margin-top:12px" ${v?'':'disabled'}>Borrar todos los votos</button></section>
-  <section class="paper"><h2>Categorías</h2><p class="hint">Cada una parte con todas las personas nominadas. Toca un nombre para sacarlo o ponerlo.</p>
-   <form class="add" id="fc"><input class="fld" id="nc" placeholder="Ej: Mejor anfitrión" maxlength="80" aria-label="Nombre de la categoría" autocomplete="off"><button class="btn">Agregar</button></form>
-   ${D.cats.length?'<button class="wa" data-k="cats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Enviar categorías por WhatsApp</button>':''}
-   ${D.cats.map((c,i)=>`<div class="cat"><div class="r"><input data-c="${esc(c.id)}" value="${esc(c.name)}" maxlength="80" aria-label="Nombre de la categoría"><button class="ic" data-mv="${i}" data-d="-1" aria-label="Subir" ${i?'':'disabled'}>↑</button><button class="ic" data-mv="${i}" data-d="1" aria-label="Bajar" ${i<D.cats.length-1?'':'disabled'}>↓</button><button class="ic" data-dc="${esc(c.id)}">Quitar</button></div>
-   <label class="sw ks"><input type="checkbox" data-kid="${esc(c.id)}" ${c.kids?'checked':''}>Es de niños</label>
-   <div class="chips">${D.people.map(p=>`<button class="chip" data-t="${esc(c.id)}" data-id="${esc(p.id)}" aria-pressed="${c.nom.includes(p.id)}">${esc(p.name)}</button>`).join('')||'<span class="hint">Agrega personas primero.</span>'}</div></div>`).join('')}</section></div>`;
+  <section class="paper" data-sec="cats"><form id="fc" class="fold"><textarea class="fld" id="nc" rows="1" aria-label="Agregar categorías, una por línea" placeholder="+ Agregar categorías, una por línea"></textarea>
+    <div class="bar"><label class="sw"><input type="checkbox" id="nk">Son de niños</label><button class="btn" id="nb">Agregar</button></div></form>
+   ${v&&D.cats.length?`<p class="warnb">${v===1?'Ya votó 1 persona: no tendrá':'Ya votaron '+v+' personas: no tendrán'} las categorías que agregues ahora.</p>`:''}
+   ${D.cats.length?'<p class="hint" style="margin:12px 0 2px">Toca el número para cambiar el puesto, o el nombre para editar.</p>':''}
+   <ol class="cl" id="cl">${D.cats.map((c,i)=>`<li data-id="${esc(c.id)}"><span class="po"><select data-po="${esc(c.id)}" aria-label="Puesto de ${esc(c.name)}">${D.cats.map((x,j)=>`<option value="${j}"${j===i?' selected':''}>${j+1}. ${esc(x.name)}${j===i?' (está aquí)':''}</option>`).join('')}</select><b aria-hidden="true">${i+1}</b></span><button class="co" data-ed="${esc(c.id)}"><span>${esc(c.name)}</span>${kid(c)}<em class="${c.nom.length?'':'no'}">${c.nom.length===D.people.length?'Todos':c.nom.length+' de '+D.people.length}</em></button></li>`).join('')}</ol>
+   ${D.cats.length?'<button class="wa" data-k="cats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Enviar categorías por WhatsApp</button>':''}</section></div>`;
+  const tabs=()=>{app.querySelectorAll('[data-sec]').forEach(e=>e.hidden=e.dataset.sec!==tab);app.querySelectorAll('[data-tab]').forEach(e=>e.setAttribute('aria-current',e.dataset.tab===tab))};tabs();
+  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;tabs();scrollTo(0,0)});
   const again=f=>{const y=scrollY;admin();scrollTo(0,y);if(f)$(f)?.focus({preventScroll:true});queue()};
   const on=(q,fn)=>app.querySelectorAll(q).forEach(b=>b.onclick=()=>fn(b));
   $('#gl').onclick=async()=>{if(await flush())go('gala')};
@@ -443,14 +489,20 @@ function admin(){
       if(D.people.some(p=>p.name.toLowerCase()===n.toLowerCase()))continue;
       const id=uid();D.people.push({id,name:n,voted:false});D.cats.forEach(c=>c.nom.push(id));k++}
     if(k)again('#np');else if($('#np').value.trim())$('#er').textContent='Esa persona ya está en la lista.'};
-  $('#fc').onsubmit=e=>{e.preventDefault();const n=$('#nc').value.trim();if(!n)return;D.cats.push({id:uid(),name:n,nom:D.people.map(p=>p.id)});again('#nc')};
-  app.querySelectorAll('[data-p],[data-c]').forEach(x=>x.onchange=()=>{const o=x.dataset.p?D.people.find(p=>p.id===x.dataset.p):D.cats.find(c=>c.id===x.dataset.c);const n=x.value.trim();if(!n){x.value=o.name;return}o.name=n;
-    app.querySelectorAll('.chip').forEach(b=>{if(b.dataset.id===x.dataset.p)b.textContent=n});queue()});
-  app.querySelectorAll('[data-kid]').forEach(x=>x.onchange=()=>{D.cats.find(c=>c.id===x.dataset.kid).kids=x.checked;queue()});
-  on('.chip',b=>{const c=D.cats.find(c=>c.id===b.dataset.t),i=c.nom.indexOf(b.dataset.id);i<0?c.nom.push(b.dataset.id):c.nom.splice(i,1);b.setAttribute('aria-pressed',i<0);queue()});
+  const lines=()=>$('#nc').value.split('\n').map(x=>x.replace(/\s+/g,' ').trim().slice(0,80)).filter(Boolean);
+  $('#nc').oninput=()=>{const n=lines().length,t=$('#nc');$('#nb').textContent=n>1?`Agregar ${n}`:'Agregar';t.rows=Math.min(12,Math.max(3,t.value.split('\n').length))};
+  $('#nc').onfocus=()=>{$('#fc').classList.remove('fold');$('#nc').oninput()};
+  $('#nc').onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();$('#fc').requestSubmit()}};
+  $('#fc').onsubmit=e=>{e.preventDefault();const kids=$('#nk').checked;let k=0,rep=0;$('#er').textContent='';
+    for(const n of lines()){if(D.cats.some(c=>c.name.toLowerCase()===n.toLowerCase()&&!!c.kids===kids)){rep++;continue}
+      // parte con los mismos nominados que la última categoría del mismo tipo
+      const like=D.cats.filter(c=>!!c.kids===kids).pop();D.cats.push({id:uid(),name:n,kids,nom:like?[...like.nom]:D.people.map(p=>p.id)});k++}
+    if(k){again('#nc');if(kids)$('#nk').checked=true}if(rep)$('#er').textContent=rep===1?'Una ya estaba en la lista y no se repitió.':rep+' ya estaban en la lista y no se repitieron.'};
+  app.querySelectorAll('[data-p]').forEach(x=>x.onchange=()=>{const o=D.people.find(p=>p.id===x.dataset.p),n=x.value.trim();if(!n){x.value=o.name;return}o.name=n;queue()});
+  on('[data-ed]',b=>editCat(b.dataset.ed,()=>again()));
+  app.querySelectorAll('[data-po]').forEach(x=>x.onchange=()=>{const id=x.dataset.po,i=D.cats.findIndex(c=>c.id===id),[c]=D.cats.splice(i,1);D.cats.splice(+x.value,0,c);again();
+    const l=$(`#cl [data-id="${id}"]`);l.classList.add('mv');l.scrollIntoView({block:'nearest'});setTimeout(()=>l.classList.remove('mv'),1600)});
   on('[data-dp]',b=>sure(`¿Quitar a ${nameOf('people',b.dataset.dp)}?`,'Sale de la lista y de todas las categorías. Su papeleta y los votos que recibió dejan de contar.','Sí, quitar',()=>{const id=b.dataset.dp;D.people=D.people.filter(p=>p.id!==id);D.cats.forEach(c=>c.nom=c.nom.filter(x=>x!==id));again()}));
-  on('[data-dc]',b=>sure(`¿Quitar «${nameOf('cats',b.dataset.dc)}»?`,'Los votos de esta categoría dejan de contar.','Sí, quitar',()=>{D.cats=D.cats.filter(c=>c.id!==b.dataset.dc);again()}));
-  on('[data-mv]',b=>{const i=+b.dataset.mv,j=i+ +b.dataset.d;[D.cats[i],D.cats[j]]=[D.cats[j],D.cats[i]];again()});
   app.querySelectorAll('[data-ph]').forEach(x=>x.onchange=async()=>{const f=x.files[0];if(!f)return;$('#er').textContent='';stat('Foto…');
     try{const img=await crop(f);x.value='';if(!img){stat('');return}if(!await flush())return;D=await api('foto',{id:x.dataset.ph,img});const y=scrollY;admin();scrollTo(0,y);stat('Foto guardada')}
     catch(e){if(e.status===401)return gate(e.message);stat('');$('#er').textContent=e.message;$('#er').scrollIntoView({block:'center'})}});
@@ -484,13 +536,25 @@ async function gala(){
   const keep=R.cats.flatMap(c=>c.places.flatMap(p=>p.names)).filter(p=>p.foto).map(p=>{const i=new Image();i.src=fotoUrl(p.foto);return i}); // fotos listas aunque se caiga internet
   let ci=-1,shown=0,busy=false,timers=[];const later=(f,ms)=>timers.push(setTimeout(f,ms));
   const beams='<i class="beam a"></i><i class="beam b"></i>';
-  const bar=(l,back=true)=>`<div class="gbar">${back?'<button class="lnk" id="bk">Atrás</button>':'<button class="lnk" id="ad">Admin</button>'}<button class="btn" id="nx">${l}</button><button class="lnk" id="mu">${mute?'Activar sonido':'Silenciar'}</button>${document.fullscreenEnabled?'<button class="lnk" id="fs">Pantalla completa</button>':''}</div>`;
+  const bar=(l,back=true,dip=false)=>`<div class="gbar">${back?'<button class="lnk" id="bk">Atrás</button>':'<button class="lnk" id="ad">Admin</button>'}<button class="btn" id="nx">${l}</button>${dip?'<button class="btn dipb" id="dp">Ver diploma</button>':''}<button class="lnk" id="mu">${mute?'Activar sonido':'Silenciar'}</button>${document.fullscreenEnabled?'<button class="lnk" id="fs">Pantalla completa</button>':''}</div>`;
   const wire=()=>{$('#nx').onclick=next;const b=$('#bk');if(b)b.onclick=back;const a=$('#ad');if(a)a.onclick=()=>go('admin');
     $('#mu').onclick=e=>{mute=!mute;LS.set('mute',mute);if(mute&&ac)ac.suspend();e.target.textContent=mute?'Activar sonido':'Silenciar'};
+    const dp=$('#dp');if(dp)dp.onclick=()=>diploma(0);
     const f=$('#fs');if(f)f.onclick=()=>(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{});
     $('#nx').focus({preventScroll:true});fit()};
-  const fit=()=>app.querySelectorAll('.g h1,.g h2,.pl b').forEach(e=>{e.style.fontSize='';let z=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth+1&&z>12)e.style.fontSize=(z*=.94)+'px'});
+  const fit=()=>document.querySelectorAll('.g h1,.g h2,.pl b,.dip h1,.dip h2').forEach(e=>{e.style.fontSize='';let z=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth+1&&z>12)e.style.fontSize=(z*=.94)+'px'});
   addEventListener('resize',fit);document.fonts?.ready.then(()=>{if(t===tick)fit()});
+  // diploma del primer lugar a pantalla completa; si hay empate, uno por ganador
+  let dip=null;
+  function closeDip(){if(!dip)return;const own=dip.own;dip.el.remove();dip=null;if(own&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});$('#dp')?.focus({preventScroll:true})}
+  function diploma(i){const c=R.cats[ci],W=c?.places[0]?.names;if(!W||shown<c.places.length)return;
+    if(i<0)i=0;if(i>=W.length)return closeDip();
+    let own=dip?dip.own:false;if(!dip&&!document.fullscreenElement&&document.fullscreenEnabled){own=true;document.documentElement.requestFullscreen().then(()=>fit(),()=>{if(dip)dip.own=false})}
+    dip?.el.remove();const p=W[i],e=document.createElement('div');e.className='dip';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-label','Diploma de '+p.name);
+    e.innerHTML=`<div class="sheet">${cup}<div class="dc"><p class="ev">${esc(R.title)}</p><h2 class="dt">Diploma</h2><p class="ot">Otorgado a</p><div class="dph">${med(p)}</div><h1 class="dn">${esc(p.name)}</h1><p class="ot">${W.length>1?'Primer lugar compartido en':'Primer lugar en'}</p><h2 class="dcat">${esc(c.name)}${kid(c)}</h2><p class="dd">${new Date().toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'})}</p></div>${cup}</div>
+     <div class="dbar">${W.length>1?`<span>${i+1} de ${W.length}</span>`:''}${i<W.length-1?'<button class="btn" id="dn2">Siguiente diploma</button>':''}<button class="btn no" id="dx">Cerrar</button></div>`;
+    dip={el:e,i,own};document.body.append(e);e.querySelector('#dx').onclick=closeDip;const n=e.querySelector('#dn2');if(n)n.onclick=()=>diploma(i+1);(n||e.querySelector('#dx')).focus({preventScroll:true});fit()}
+  const fsc=()=>{if(dip?.own&&!document.fullscreenElement){dip.own=false;closeDip()}};document.addEventListener('fullscreenchange',fsc);
   function draw(fresh){
     if(ci<0){app.innerHTML=beams+`<div class="g">${cup}<h1>${esc(R.title)}</h1><p class="sub">${R.cats.length?N(R.cats.length,'categoría','categorías')+', '+R.voters+' de '+R.total+' votaron':'Agrega categorías para tener una gala.'}</p>${R.open?'<p class="warn">La votación sigue abierta. Ciérrala en Admin antes de empezar.</p>':''}</div>`+bar('Comenzar la gala',false);wire();$('#nx').disabled=!R.cats.length;return}
     if(ci>=R.cats.length){app.innerHTML=beams+`<div class="g">${cup}<h1>¡Feliz Año Nuevo!</h1><p class="sub">Gracias por una noche de premios.</p></div>`+bar('Volver al inicio de la gala');wire();return}
@@ -501,7 +565,7 @@ async function gala(){
       const who=v?p.names.map(x=>`<div class="one"><span class="pic">${n===1&&k<2?cup:''}${med(x)}${n===1&&k<2?cup:''}</span><b>${esc(x.name)}</b></div>`).join(''):p?'<div class="one"><span class="med q">?</span><b>&nbsp;</b></div>':'';
       return`<div class="pl p${n} ${v?'on':''} ${neu?'in':''} ${k>1?'tie':''} ${k>2?'many':''} ${k>5?'crowd':''}"><div class="who">${who}</div><div class="box"><div class="num">${leaf}<span>${n}</span>${leaf}</div>${v?`<small>${N(p.votes,'voto','votos')+(k>1?', empate':'')}</small>`:''}</div></div>`};
     const left=P.length-shown;
-    app.innerHTML=beams+`<div class="g" aria-live="polite"><h2>${esc(c.name)}${kid(c)}</h2><div class="pw"><div class="pod">${col(2)+col(1)+col(3)}</div><div class="base"></div></div></div>`+bar(left?`Revelar ${lab(left)}`:ci<R.cats.length-1?'Siguiente premio':'Cerrar la gala');wire();
+    app.innerHTML=beams+`<div class="g" aria-live="polite"><h2>${esc(c.name)}${kid(c)}</h2><div class="pw"><div class="pod">${col(2)+col(1)+col(3)}</div><div class="base"></div></div></div>`+bar(left?`Revelar ${lab(left)}`:ci<R.cats.length-1?'Siguiente premio':'Cerrar la gala',true,!left);wire();
     document.body.classList.toggle('still',!left);
   }
   const lab=n=>['','el primer lugar','el segundo lugar','el tercer lugar'][n];
@@ -516,9 +580,10 @@ async function gala(){
   function cut(){busy=true;load();hush(1.2);document.body.classList.remove('still');stage.classList.add('shut');app.style.opacity=0;app.style.transition='opacity .35s';
     later(()=>{draw();stage.classList.remove('shut');later(()=>{app.style.opacity=1;busy=false;if(ci>=R.cats.length){sound('ganador');confetti(260)}},700)},calm?0:1300)}
   function back(){if(busy)return;hush();document.body.classList.remove('still');if(shown&&R.cats[ci]){shown--;return draw()}ci--;shown=ci<0?0:R.cats[ci].places.length;draw()}
-  const kd=e=>{if(e.target.closest?.('.lnk')&&e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;if(['ArrowRight',' ','Enter','PageDown'].includes(e.key)){e.preventDefault();if(!e.repeat)next()}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();back()}};
+  const kd=e=>{if(dip){const k=e.key;if(k==='Escape'||k==='d'){e.preventDefault();closeDip()}else if(['ArrowRight',' ','PageDown'].includes(k)){e.preventDefault();if(!e.repeat)diploma(dip.i+1)}else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();diploma(dip.i-1)}return}
+    if(e.key==='d'&&$('#dp')){e.preventDefault();return diploma(0)}if(e.target.id==='dp'&&(e.key==='Enter'||e.key===' '))return;if(e.target.closest?.('.lnk')&&e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;if(['ArrowRight',' ','Enter','PageDown'].includes(e.key)){e.preventDefault();if(!e.repeat)next()}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();back()}};
   addEventListener('keydown',kd);
-  gone=()=>{keep.length=0;removeEventListener('keydown',kd);removeEventListener('resize',fit);timers.forEach(clearTimeout);document.body.classList.remove('roll','still');app.style.opacity='';app.style.transition='';bits=[];sound.id=(sound.id||0)+1;hush()};
+  gone=()=>{keep.length=0;closeDip();document.removeEventListener('fullscreenchange',fsc);removeEventListener('keydown',kd);removeEventListener('resize',fit);timers.forEach(clearTimeout);document.body.classList.remove('roll','still');app.style.opacity='';app.style.transition='';bits=[];sound.id=(sound.id||0)+1;hush()};
   draw();
 }
 show();
